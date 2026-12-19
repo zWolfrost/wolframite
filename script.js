@@ -62,24 +62,6 @@ function animateTextDVD(el, speed) {
 
 animateTextDVD(document.getElementById("bouncing-dvd"), 0.4);
 
-
-
-async function fetchMinecraftServerStatus(url) {
-	try {
-		const res = await fetch("https://api.mcsrvstat.us/3/" + url);
-		return await res.json();
-	} catch {
-		return null;
-	}
-}
-
-fetchMinecraftServerStatus("mc.wolframite.cc").then(status => {
-	const mcDesc = document.querySelector('a[href*="mc.wolframite.cc"] + label');
-	mcDesc.innerHTML = status?.online ? `<b>Currently online!</b> Feel free to join, the password is "zwei"` : "Currently offline.";
-});
-
-
-
 document.querySelectorAll(".star").forEach(button => {
 	button.addEventListener("click", e => {
 		let toggle_glow = () => {for (const el of document.getElementsByClassName("star")) if (el !== e.target) el.classList.toggle("star-glow");}
